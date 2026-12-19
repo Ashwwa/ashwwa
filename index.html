@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashwwa | أشوى</title>
+<meta name="description" content="الموقع الشخصي لأشوى (Ashwwa) صانع المحتوى على يوتيوب. فيه عني ورياكشنات وكليبات، وقسم رسائلكم.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-1:#0071BD; --bg-2:#005a96;
+    --lilac:#DFBFE6; --lilac-soft:#ead6f0;
+    --ink:#191B1A; --text:#f3f8fc; --muted:rgba(243,248,252,.72);
+    --glass:rgba(255,255,255,.08); --glass-hover:rgba(255,255,255,.14);
+    --radius:20px;
+    --ar:"Tajawal", system-ui, sans-serif;
+    --px:"Press Start 2P", monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--ar);color:var(--text);min-height:100vh;background:linear-gradient(180deg,var(--bg-1) 0%,var(--bg-2) 100%);background-attachment:fixed;-webkit-font-smoothing:antialiased;line-height:1.7}
+  .stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;opacity:.5}
+  .star{position:absolute;width:3px;height:3px;background:var(--lilac-soft);border-radius:1px;animation:twinkle 4s ease-in-out infinite}
+  @keyframes twinkle{50%{opacity:.1}}
+  .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:28px 24px 72px}
+
+  header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:22px;margin-bottom:34px}
+  .brand{display:flex;align-items:center;gap:14px;flex-shrink:0}
+  .avatar{width:auto;height:56px;border-radius:16px;display:block;animation:float 5s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-3px)}}
+  .brand .name{font-family:var(--px);font-size:14px;color:var(--lilac);letter-spacing:1px;line-height:1.4}
+  .brand .tag{font-size:14px;color:var(--muted);margin-top:4px}
+
+  nav{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:8px;border-radius:999px;background:rgba(223,191,230,.12);scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav a{font-size:17px;font-weight:600;color:var(--text);text-decoration:none;white-space:nowrap;padding:12px 24px;border-radius:999px;transition:background .25s,color .25s}
+  nav a:hover{background:var(--glass-hover)}
+  nav a.active{background:var(--lilac);color:var(--ink);font-weight:700}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-family:var(--ar);font-size:16px;font-weight:700;color:var(--ink);background:var(--lilac);border:0;border-radius:999px;padding:12px 24px;cursor:pointer;text-decoration:none;transition:transform .2s ease,background .2s ease,box-shadow .2s ease;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  .btn:hover{transform:translateY(-2px);background:var(--lilac-soft);box-shadow:0 12px 28px rgba(0,0,0,.22)}
+  .btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+  .btn.ghost{background:transparent;color:var(--text);box-shadow:none;border:1.5px solid rgba(255,255,255,.35)}
+  .btn.ghost:hover{background:var(--glass-hover);border-color:rgba(255,255,255,.6)}
+
+  section.page{display:none;animation:fadeUp .6s cubic-bezier(.2,.7,.2,1) both}
+  section.page.show{display:block}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .page-head{margin-bottom:30px}
+  .page-head h2{font-size:34px;font-weight:800;letter-spacing:-.3px}
+  .page-head p{font-size:17px;color:var(--muted);margin-top:6px}
+
+  .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;padding:24px 0 56px}
+  .hero h1{font-size:54px;font-weight:800;line-height:1.2;letter-spacing:-.5px;margin-bottom:18px}
+  .hero h1 span{color:var(--lilac)}
+  .hero p{font-size:19px;color:var(--muted);max-width:520px;margin-bottom:30px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-art{display:flex;justify-content:center}
+  .hero-art img{width:min(340px,80%);height:auto;border-radius:44px;box-shadow:0 30px 60px rgba(0,0,0,.25);animation:float 6s ease-in-out infinite}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+  .card{display:flex;flex-direction:column;justify-content:flex-start;aspect-ratio:1/1;background:var(--glass);border-radius:var(--radius);padding:28px;cursor:pointer;color:inherit;text-decoration:none;transition:transform .3s ease,background .3s ease}
+  .card:hover{transform:translateY(-4px);background:var(--glass-hover)}
+  .card b{display:block;font-size:26px;font-weight:800;margin-bottom:10px}
+  .card small{font-size:17px;line-height:1.6;color:var(--muted)}
+
+  .about-wrap{max-width:720px}
+  .about-text{font-size:20px;line-height:2;min-height:140px;margin:26px 0;white-space:pre-line}
+  .caret::after{content:"|";color:var(--lilac);margin-right:2px;animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .spark{position:fixed;width:8px;height:8px;border-radius:50%;background:var(--lilac);pointer-events:none;z-index:9;animation:spark .8s ease-out forwards}
+  @keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+
+  .clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+  .clip{background:var(--glass);border-radius:var(--radius);overflow:hidden}
+  .clip-frame{aspect-ratio:16/9;background:#00213a}
+  .clip-frame iframe{width:100%;height:100%;border:0;display:block}
+  .clip-title{padding:16px 18px;font-weight:700;font-size:17px}
+
+  .react-card{display:flex;flex-direction:column;gap:6px}
+
+  .gb-grid{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:30px;align-items:start}
+  form.gb{background:var(--glass);border-radius:var(--radius);padding:24px;display:grid;gap:12px;position:sticky;top:20px}
+  form.gb h3{font-size:19px;font-weight:700}
+  form.gb input,form.gb textarea{font-family:var(--ar);font-size:16px;color:var(--ink);padding:12px 16px;border:0;border-radius:14px;background:var(--lilac-soft);width:100%;outline:none;transition:box-shadow .2s}
+  form.gb input:focus,form.gb textarea:focus{box-shadow:0 0 0 3px rgba(223,191,230,.6)}
+  form.gb textarea{min-height:110px;resize:vertical}
+  .entries{display:grid;gap:12px}
+  .entry{background:var(--glass);border-radius:18px;padding:18px 20px;animation:fadeUp .5s ease both}
+  .entry b{display:block;font-size:17px;color:var(--lilac);font-weight:700}
+  .entry span{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .entry p{font-size:16px;white-space:pre-wrap;word-break:break-word}
+  .status{font-size:15px;color:var(--muted);min-height:24px}
+  .empty{font-size:16px;color:var(--muted);padding:26px;border-radius:var(--radius);background:var(--glass);text-align:center}
+
+  .soon{text-align:center;padding:70px 20px;background:var(--glass);border-radius:var(--radius)}
+  .soon .big{font-size:22px;font-weight:700;margin-bottom:8px}
+  .soon p{color:var(--muted)}
+
+  footer{margin-top:64px;text-align:center;font-size:15px;color:var(--muted)}
+  footer a{color:var(--lilac);text-decoration:none}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;text-align:center}
+    .hero p{margin-inline:auto}
+    .hero-actions{justify-content:center}
+    .hero h1{font-size:40px}
+    .hero-art{order:-1}
+    .gb-grid{grid-template-columns:1fr}
+    form.gb{position:static}
+    .page-head h2{font-size:28px}
+  }
+  @media (max-width:560px){
+    .wrap{padding:20px 16px 56px}
+    header{justify-content:center}
+    .hero h1{font-size:32px}
+  }
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img class="avatar" src="avatar.png" alt="أفاتار أشوى">
+      <div>
+        <div class="name">Ashwwa</div>
+        <div class="tag">أهلاً بك في عالمي</div>
+      </div>
+    </div>
+    <nav id="nav">
+      <a href="#home" data-tab="home">الرئيسية</a>
+      <a href="#about" data-tab="about">عني</a>
+      <a href="#reactions" data-tab="reactions">رياكشنات</a>
+      <a href="#clips" data-tab="clips">كليبات</a>
+      <a href="#guestbook" data-tab="guestbook">رسائلكم</a>
+      <a href="#shop" data-tab="shop">المتجر</a>
+    </nav>
+    <a class="btn" href="https://www.youtube.com/@Ashwwa" target="_blank" rel="noopener">اشترك في القناة</a>
+  </header>
+
+  <!-- الرئيسية -->
+  <section class="page" id="home">
+    <div class="hero">
+      <div>
+        <h1>أهلاً، أنا <span>أشوى</span><br>صانع محتوى ألعاب</h1>
+        <p>رياكشنات، كليبات حلوة، ومواقف ما تنسى. كل شيء عني في مكان واحد.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://www.youtube.com/@Ashwwa" target="_blank" rel="noopener">زوروا اليوتيوب</a>
+          <a class="btn ghost" href="#about">تعرّف عليّ</a>
+        </div>
+      </div>
+      <div class="hero-art"><img src="avatar.png" alt="أشوى"></div>
+    </div>
+    <div class="cards">
+      <a class="card" href="#about"><b>عني</b><small>من أنا، وش أسوي في القناة</small></a>
+      <a class="card" href="#reactions"><b>رياكشنات</b><small>فيديوهات أرد فيها على مقاطع وأحداث مضحكة وأحلى المواقف</small></a>
+      <a class="card" href="#clips"><b>كليبات حلوة</b><small>أفضل المقاطع والكليبات من القناة</small></a>
+      <a class="card" href="#guestbook"><b>رسائلكم</b><small>اكتب رسالة وتبقى هنا للكل</small></a>
+    </div>
+  </section>
+
+  <!-- عني -->
+  <section class="page" id="about">
+    <div class="page-head"><h2>عني</h2><p>اضغط الزر وتعرّف عليّ.</p></div>
+    <div class="about-wrap">
+      <button class="btn" id="aboutBtn">اضغط هنا</button>
+      <div class="about-text" id="aboutText"></div>
+    </div>
+  </section>
+
+  <!-- رياكشنات -->
+  <section class="page" id="reactions">
+    <div class="page-head"><h2>رياكشنات</h2><p>أحلى ردود الفعل والمواقف.</p></div>
+    <div class="cards" id="reactionsList"></div>
+  </section>
+
+  <!-- كليبات -->
+  <section class="page" id="clips">
+    <div class="page-head"><h2>كليبات حلوة</h2><p>أفضل اللحظات من القناة.</p></div>
+    <div id="clipsList"></div>
+  </section>
+
+  <!-- رسائلكم -->
+  <section class="page" id="guestbook">
+    <div class="page-head"><h2>رسائلكم</h2><p>اترك رسالة تبقى هنا.</p></div>
+    <div class="gb-grid">
+      <form class="gb" id="gbForm">
+        <h3>اكتب رسالتك</h3>
+        <input id="gbName" maxlength="40" placeholder="اسمك" required>
+        <textarea id="gbMsg" maxlength="500" placeholder="وش تحب تقول؟" required></textarea>
+        <button class="btn" type="submit" id="gbSend">أرسل</button>
+        <div class="status" id="gbStatus"></div>
+      </form>
+      <div class="entries" id="gbList"></div>
+    </div>
+  </section>
+
+  <!-- المتجر -->
+  <section class="page" id="shop">
+    <div class="page-head"><h2>المتجر</h2><p>الميرش جاي قريباً.</p></div>
+    <div class="soon"><div class="big">قريباً</div><p>ترقبوا الإطلاق على القناة.</p></div>
+  </section>
+
+  <footer>
+    <p>© Ashwwa · <a href="https://www.youtube.com/@Ashwwa" target="_blank" rel="noopener">يوتيوب</a></p>
+  </footer>
+</div>
+
+<!-- Firebase: الصق إعدادات مشروعك هنا (انظر التعليمات) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+/* ===== عدّل هنا ===== */
+const FIREBASE_CONFIG = {
+  apiKey: "PASTE_HERE",
+  authDomain: "PASTE_HERE",
+  projectId: "PASTE_HERE",
+  storageBucket: "PASTE_HERE",
+  messagingSenderId: "PASTE_HERE",
+  appId: "PASTE_HERE"
+};
+const REACTIONS = [
+  { title: "رياكشن 1", desc: "عدّل الاسم والوصف", url: "https://www.youtube.com/@Ashwwa" },
+  { title: "رياكشن 2", desc: "أضف الفيديوهات هنا", url: "https://www.youtube.com/@Ashwwa" }
+];
+// ضع معرّف فيديو يوتيوب (الجزء بعد v=) لكل كليب
+const CLIPS = [
+  // { title: "اسم الكليب", id: "VIDEO_ID" }
+];
+const ABOUT = "أنا أشوى، صانع محتوى على يوتيوب باسم Ashwwa.\nأحب الألعاب والضحك والمواقف الحلوة.\nهذا الموقع مكاني، وكل فترة أضيف فيه أشياء جديدة.";
+/* ==================== */
+
+// نجوم
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 50; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  s.style.left = Math.random() * 100 + '%';
+  s.style.top = Math.random() * 100 + '%';
+  s.style.animationDelay = (Math.random() * 4) + 's';
+  starsEl.appendChild(s);
+}
+
+// التنقل
+const tabs = [...document.querySelectorAll('section.page')];
+function showTab(name) {
+  const el = document.getElementById(name);
+  if (!el || !el.classList.contains('page')) name = 'home';
+  tabs.forEach(s => s.classList.toggle('show', s.id === name));
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('active', a.dataset.tab === name));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+window.addEventListener('hashchange', () => showTab(location.hash.slice(1) || 'home'));
+showTab(location.hash.slice(1) || 'home');
+
+// عني
+const aboutBtn = document.getElementById('aboutBtn');
+const aboutText = document.getElementById('aboutText');
+let typing = false;
+aboutBtn.addEventListener('click', (e) => {
+  for (let i = 0; i < 12; i++) {
+    const s = document.createElement('div');
+    s.className = 'spark';
+    s.style.left = e.clientX + 'px';
+    s.style.top = e.clientY + 'px';
+    s.style.setProperty('--dx', (Math.random() * 140 - 70) + 'px');
+    s.style.setProperty('--dy', (Math.random() * 140 - 70) + 'px');
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 800);
+  }
+  if (typing) return;
+  typing = true;
+  aboutText.textContent = '';
+  aboutText.classList.add('caret');
+  let i = 0;
+  const timer = setInterval(() => {
+    aboutText.textContent = ABOUT.slice(0, ++i);
+    if (i >= ABOUT.length) { clearInterval(timer); aboutText.classList.remove('caret'); typing = false; }
+  }, 35);
+});
+
+// رياكشنات
+const rl = document.getElementById('reactionsList');
+REACTIONS.forEach(r => {
+  const a = document.createElement('a');
+  a.className = 'card react-card';
+  a.href = r.url; a.target = '_blank'; a.rel = 'noopener';
+  const b = document.createElement('b'); b.textContent = r.title;
+  const s = document.createElement('small'); s.textContent = r.desc;
+  a.append(b, s);
+  rl.appendChild(a);
+});
+
+// كليبات
+const cl = document.getElementById('clipsList');
+if (!CLIPS.length) {
+  cl.innerHTML = '<div class="empty">قريباً... أضف معرّفات الفيديوهات في الكود</div>';
+} else {
+  const grid = document.createElement('div'); grid.className = 'clips';
+  CLIPS.forEach(c => {
+    const box = document.createElement('div'); box.className = 'clip';
+    const frame = document.createElement('div'); frame.className = 'clip-frame';
+    const ifr = document.createElement('iframe');
+    ifr.loading = 'lazy'; ifr.allowFullscreen = true;
+    ifr.src = 'https://www.youtube.com/embed/' + encodeURIComponent(c.id);
+    frame.appendChild(ifr);
+    const t = document.createElement('div'); t.className = 'clip-title'; t.textContent = c.title;
+    box.append(frame, t);
+    grid.appendChild(box);
+  });
+  cl.appendChild(grid);
+}
+
+// رسائلكم (Firebase Firestore)
+const gbList = document.getElementById('gbList');
+const gbStatus = document.getElementById('gbStatus');
+const gbForm = document.getElementById('gbForm');
+const gbSend = document.getElementById('gbSend');
+let fdb = null;
+
+function renderEntries(docs) {
+  gbList.textContent = '';
+  if (!docs.length) { gbList.innerHTML = '<div class="empty">ما فيه رسائل بعد. كن أول من يكتب!</div>'; return; }
+  docs.forEach(d => {
+    const box = document.createElement('div'); box.className = 'entry';
+    const name = document.createElement('b'); name.textContent = d.name || 'زائر';
+    const when = document.createElement('span'); when.textContent = d.when || '';
+    const msg = document.createElement('p'); msg.textContent = d.msg || '';
+    box.append(name, when, msg);
+    gbList.appendChild(box);
+  });
+}
+
+try {
+  if (!FIREBASE_CONFIG.projectId || FIREBASE_CONFIG.projectId.startsWith('PASTE')) {
+    gbStatus.textContent = 'لم يتم ربط سجل الرسائل بعد.';
+    gbSend.disabled = true;
+  } else {
+    firebase.initializeApp(FIREBASE_CONFIG);
+    fdb = firebase.firestore();
+    fdb.collection('guestbook').orderBy('t', 'desc').limit(200).onSnapshot(snap => {
+      renderEntries(snap.docs.map(d => d.data()));
+    }, () => { gbStatus.textContent = 'تعذّر تحميل الرسائل حالياً.'; });
+  }
+} catch (e) {
+  gbStatus.textContent = 'تعذّر تشغيل سجل الرسائل.';
+  gbSend.disabled = true;
+}
+
+gbForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = document.getElementById('gbName').value.trim();
+  const msg = document.getElementById('gbMsg').value.trim();
+  if (!name || !msg || !fdb) return;
+  const now = Date.now();
+  gbSend.disabled = true;
+  try {
+    await fdb.collection('guestbook').add({
+      name, msg, t: now, when: new Date(now).toLocaleString('ar')
+    });
+    gbForm.reset();
+    gbStatus.textContent = 'تم إرسال رسالتك ✓';
+  } catch (err) {
+    gbStatus.textContent = 'ما قدرنا نحفظ رسالتك الحين، حاول مرة ثانية.';
+  } finally {
+    gbSend.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
