@@ -143,6 +143,7 @@
       <a href="#guestbook" data-tab="guestbook">رسائلكم</a>
       <a href="#suggestions" data-tab="suggestions">اقتراحاتكم</a>
       <a href="#goals" data-tab="goals">أهدافنا</a>
+      <a href="#accounts" data-tab="accounts">حساباتي</a>
       <a href="#shop" data-tab="shop">المتجر</a>
     </nav>
     <a class="btn" href="https://www.youtube.com/@Ashwwa" target="_blank" rel="noopener">اشترك في القناة</a>
@@ -152,10 +153,10 @@
   <section class="page" id="home">
     <div class="hero">
       <div>
-        <h1>أهلاً، أنا <span>أشوى</span><br>صانع محتوى ألعاب</h1>
-        <p>رياكشنات، كليبات حلوة، ومواقف ما تنسى. كل شيء عني في مكان واحد.</p>
+        <h1>أهلاً، أنا <span>أشوى</span><br>صانع محتوى وستريمر</h1>
+        <p>أصنع محتوى ترفيهي وأشارككم فيه لحظاتي وتجاربي. كل شيء عني في مكان واحد.</p>
         <div class="hero-actions">
-          <a class="btn" href="https://www.youtube.com/@Ashwwa" target="_blank" rel="noopener">زوروا اليوتيوب</a>
+          <a class="btn" href="https://www.youtube.com/@Ashwwa" target="_blank" rel="noopener">تابعوني على اليوتيوب</a>
           <a class="btn ghost" href="#about">تعرّف عليّ</a>
         </div>
       </div>
@@ -166,6 +167,7 @@
       <a class="card" href="#guestbook"><b>رسائلكم</b><small>اكتب رسالة وتبقى هنا للكل</small></a>
       <a class="card" href="#suggestions"><b>اقتراحاتكم</b><small>اقترح فكرة أو مقطع، وصوّت على أحسن الأفكار</small></a>
       <a class="card" href="#goals"><b>أهدافنا</b><small>أهداف القناة لكل سنة</small></a>
+      <a class="card" href="#accounts"><b>حساباتي</b><small>كل حساباتي في التواصل الاجتماعي</small></a>
     </div>
   </section>
 
@@ -221,6 +223,19 @@
     <div id="goalsList"></div>
   </section>
 
+  <!-- حساباتي -->
+  <section class="page" id="accounts">
+    <div class="page-head"><h2>حساباتي</h2><p>تابعوني على كل المنصات.</p></div>
+    <div class="cards">
+      <a class="card" href="https://www.youtube.com/@Ashwwa" target="_blank" rel="noopener"><b>يوتيوب</b><small>@Ashwwa</small></a>
+      <a class="card" href="https://www.instagram.com/4shwwa/" target="_blank" rel="noopener"><b>انستغرام</b><small>@4SHWWA</small></a>
+      <a class="card" href="https://x.com/XASHWWA" target="_blank" rel="noopener"><b>تويتر (X)</b><small>@XASHWWA</small></a>
+      <a class="card" href="https://www.snapchat.com/add/ashwwa" target="_blank" rel="noopener"><b>سناب شات</b><small>@ASHWWA</small></a>
+      <a class="card" href="https://www.tiktok.com/@4shwwa" target="_blank" rel="noopener"><b>تيك توك</b><small>@4SHWWA</small></a>
+      <a class="card" href="https://kick.com/ashwwa" target="_blank" rel="noopener"><b>كيك</b><small>@ASHWWA</small></a>
+    </div>
+  </section>
+
   <!-- المتجر -->
   <section class="page" id="shop">
     <div class="page-head"><h2>المتجر</h2><p>الميرش جاي قريباً.</p></div>
@@ -251,9 +266,21 @@ const FIREBASE_CONFIG = {
    { year: 2026, title: "...", done: false }  لم يتم
 */
 const GOALS = [
+  { year: 2027, title: "الوصول إلى 50,000 مشترك في يوتيوب", done: false },
+  { year: 2027, title: "نشر فيديو جديد على يوتيوب كل أسبوع", done: false },
+  { year: 2027, title: "الوصول إلى 100,000 متابع في تيك توك", done: false },
+  { year: 2027, title: "الوصول إلى 50,000 متابع في انستغرام", done: false },
+  { year: 2027, title: "الوصول إلى 20,000 متابع في سناب شات", done: false },
+  { year: 2027, title: "الوصول إلى 10,000 متابع في تويتر (X)", done: false },
+  { year: 2027, title: "الوصول إلى 5,000 متابع في كيك", done: false },
+  { year: 2027, title: "بث مباشر منتظم مرة أو مرتين في الأسبوع", done: false },
+  { year: 2027, title: "إطلاق المتجر وأول منتج ميرش", done: false },
+  { year: 2027, title: "أول تعاون مع صانع محتوى آخر", done: false },
+  { year: 2027, title: "أول رعاية لمنتج أو شركة", done: false },
+  { year: 2027, title: "تنظيم لقاء أو فعالية مع المتابعين", done: false }
 ];
 
-const ABOUT = "أنا أشوى، صانع محتوى على يوتيوب باسم Ashwwa.\nأحب الألعاب والضحك والمواقف الحلوة.\nهذا الموقع مكاني، وكل فترة أضيف فيه أشياء جديدة.";
+const ABOUT = "أنا أشوى، صانع محتوى على يوتيوب باسم Ashwwa.\nأحب الضحك والمواقف الحلوة.\nهذا الموقع مكاني، وكل فترة أضيف فيه أشياء جديدة.";
 /* ============================ */
 
 // نجوم
