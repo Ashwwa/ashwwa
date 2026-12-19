@@ -4,118 +4,107 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ashwwa | أشوى</title>
-<meta name="description" content="الموقع الشخصي لأشوى (Ashwwa) صانع المحتوى على يوتيوب. فيه عني ورسائلكم واقتراحاتكم وأهدافنا.">
+<meta name="description" content="الموقع الشخصي لأشوى (Ashwwa) صانع المحتوى على يوتيوب. فيه المحتوى ورسائلكم واقتراحاتكم وأهدافنا وحساباتي.">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg-1:#0071BD; --bg-2:#005a96;
-    --lilac:#DFBFE6; --lilac-soft:#ead6f0; --lilac-deep:#b98fc9;
-    --ink:#191B1A; --text:#f3f8fc; --muted:rgba(243,248,252,.72);
-    --glass:rgba(255,255,255,.08); --glass-hover:rgba(255,255,255,.14);
-    --radius:22px;
+    --blue:#0071BD;
+    --blue-dark:#005a96;
+    --card:#00609f;
+    --lilac:#DFBFE6;
+    --ink:#191B1A;
+    --text:#f3f8fc;
+    --muted:rgba(243,248,252,.75);
+    --radius:20px;
     --ar:"Tajawal", system-ui, sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:var(--ar);color:var(--text);min-height:100vh;background:linear-gradient(180deg,var(--bg-1) 0%,var(--bg-2) 100%);background-attachment:fixed;-webkit-font-smoothing:antialiased;line-height:1.7}
-  .stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;opacity:.5}
-  .star{position:absolute;width:3px;height:3px;background:var(--lilac-soft);border-radius:1px;animation:twinkle 4s ease-in-out infinite}
-  @keyframes twinkle{50%{opacity:.1}}
+  body{font-family:var(--ar);color:var(--text);min-height:100vh;background:var(--blue-dark);-webkit-font-smoothing:antialiased;line-height:1.7;position:relative}
+  /* باترن أسود خفيف خلف الصفحة كلها */
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><path d='M0 120 L120 0' stroke='%23000' stroke-width='18' stroke-opacity='0.35'/><path d='M-60 60 L60 -60' stroke='%23000' stroke-width='18' stroke-opacity='0.35'/><path d='M60 180 L180 60' stroke='%23000' stroke-width='18' stroke-opacity='0.35'/></svg>");
+    background-size:120px 120px}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,var(--blue) 0%,var(--blue-dark) 100%);opacity:.9}
   .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:28px 24px 72px}
 
   header{display:flex;justify-content:center;padding-bottom:22px;margin-bottom:34px}
-  nav{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:8px;border-radius:999px;background:rgba(223,191,230,.12);box-shadow:0 10px 30px -10px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);scrollbar-width:none;max-width:100%}
+  nav{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:8px;border-radius:999px;background:var(--card);scrollbar-width:none;max-width:100%}
   nav::-webkit-scrollbar{display:none}
   nav a{font-size:16px;font-weight:600;color:var(--text);text-decoration:none;white-space:nowrap;padding:11px 20px;border-radius:999px;transition:background .25s,color .25s}
-  nav a:hover{background:var(--glass-hover)}
-  nav a.active{background:var(--lilac);color:var(--ink);font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+  nav a:hover{background:rgba(223,191,230,.18)}
+  nav a.active{background:var(--lilac);color:var(--ink);font-weight:700}
 
-  .btn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-family:var(--ar);font-size:16px;font-weight:700;color:var(--ink);background:var(--lilac);border:0;border-radius:999px;padding:12px 24px;cursor:pointer;text-decoration:none;transition:transform .2s ease,background .2s ease,box-shadow .2s ease;box-shadow:0 8px 24px rgba(0,0,0,.18)}
-  .btn:hover{transform:translateY(-2px);background:var(--lilac-soft);box-shadow:0 12px 28px rgba(0,0,0,.22)}
+  .btn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-family:var(--ar);font-size:16px;font-weight:700;color:var(--ink);background:var(--lilac);border:0;border-radius:999px;padding:12px 24px;cursor:pointer;text-decoration:none;transition:background .2s ease,transform .2s ease}
+  .btn:hover{background:#ead6f0;transform:translateY(-1px)}
   .btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
-  .btn.ghost{background:transparent;color:var(--text);box-shadow:none;border:1.5px solid rgba(255,255,255,.35)}
-  .btn.ghost:hover{background:var(--glass-hover);border-color:rgba(255,255,255,.6)}
+  .btn.ghost{background:var(--card);color:var(--text)}
+  .btn.ghost:hover{background:#006fb5}
   .btn.small{padding:8px 16px;font-size:14px}
-  .btn.off{background:var(--glass);color:var(--text);box-shadow:none}
+  .btn.off{background:var(--card);color:var(--text)}
 
-  section.page{display:none;animation:fadeUp .6s cubic-bezier(.2,.7,.2,1) both}
+  section.page{display:none}
   section.page.show{display:block}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   .page-head{margin-bottom:30px}
   .page-head h2{font-size:34px;font-weight:800;letter-spacing:-.3px}
   .page-head p{font-size:17px;color:var(--muted);margin-top:6px}
 
   .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;padding:24px 0 56px}
   .hero h1{font-size:54px;font-weight:800;line-height:1.2;letter-spacing:-.5px;margin-bottom:18px}
-  .hero h1 span{color:var(--lilac);text-shadow:0 4px 18px rgba(223,191,230,.35)}
+  .hero h1 span{color:var(--lilac)}
   .hero p{font-size:19px;color:var(--muted);max-width:520px;margin-bottom:30px}
   .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
   .hero-art{display:flex;justify-content:center}
-  .hero-art img{width:min(340px,80%);height:auto;border-radius:44px;box-shadow:0 30px 60px rgba(0,0,0,.25),0 0 0 10px rgba(223,191,230,.08);animation:float 6s ease-in-out infinite}
-  @keyframes float{50%{transform:translateY(-6px)}}
+  .hero-art img{width:min(340px,80%);height:auto;border-radius:44px;box-shadow:0 24px 48px rgba(0,0,0,.25)}
 
-  /* المربعات: ستة، بتدرج أزرق وليلكي بالتناوب وظل واضح */
+  /* كل المربعات بلون واحد */
   .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
-  .card{position:relative;display:flex;flex-direction:column;justify-content:flex-start;aspect-ratio:1/1;border-radius:var(--radius);padding:28px;cursor:pointer;color:inherit;text-decoration:none;overflow:hidden;background:linear-gradient(150deg,#2b93d9 0%,#0071BD 48%,#00497d 100%);box-shadow:0 22px 44px -14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -14px 30px rgba(0,0,0,.14);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}
-  .card::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%);top:-50px;left:-40px;pointer-events:none}
-  .card:nth-child(even){background:linear-gradient(150deg,#f4e8f7 0%,var(--lilac) 52%,var(--lilac-deep) 100%);color:var(--ink);box-shadow:0 22px 44px -14px rgba(60,20,80,.45),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -14px 30px rgba(120,60,140,.18)}
-  .card:nth-child(even) small{color:rgba(25,27,26,.72)}
-  .card:hover{transform:translateY(-8px);box-shadow:0 34px 54px -16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.28)}
-  .card b{display:block;font-size:26px;font-weight:800;margin-bottom:10px;position:relative;z-index:1}
-  .card small{font-size:17px;line-height:1.6;color:var(--muted);position:relative;z-index:1}
-
-  /* حساباتي: أيقونات بدون أسماء */
+  .card{display:flex;flex-direction:column;justify-content:flex-start;aspect-ratio:1/1;border-radius:var(--radius);padding:28px;cursor:pointer;color:var(--text);text-decoration:none;background:var(--card);box-shadow:0 14px 28px -14px rgba(0,0,0,.4);transition:transform .25s ease,background .25s ease}
+  .card:hover{transform:translateY(-4px);background:#006fb5}
+  .card b{display:block;font-size:26px;font-weight:800;margin-bottom:10px}
+  .card small{font-size:17px;line-height:1.6;color:var(--muted)}
   .card.acct{align-items:center;justify-content:center;padding:24px}
-  .card.acct img{width:96px;height:96px;object-fit:contain;filter:brightness(0) invert(1);transition:transform .3s ease}
-  .card.acct:nth-child(even) img{filter:none}
-  .card.acct:hover img{transform:scale(1.1)}
+  .card.acct img{width:96px;height:96px;object-fit:contain;filter:brightness(0) invert(1)}
 
   /* المحتوى */
   .content-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
-  .panel{background:var(--glass);border-radius:var(--radius);padding:26px;box-shadow:0 20px 40px -18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.1)}
-  .panel h3{font-size:22px;font-weight:800;margin-bottom:16px;color:var(--lilac)}
-  .vlist{display:grid;gap:12px}
-  .vitem{display:block;background:rgba(255,255,255,.07);border-radius:16px;padding:16px 18px;color:var(--text);text-decoration:none;transition:background .25s,transform .25s}
-  .vitem:hover{background:var(--glass-hover);transform:translateX(-4px)}
-  .vitem b{display:block;font-size:17px;font-weight:700}
-  .vitem span{font-size:14px;color:var(--muted)}
-
-  .about-wrap{max-width:720px}
-  .about-text{font-size:20px;line-height:2;min-height:140px;margin:26px 0;white-space:pre-line}
-  .caret::after{content:"|";color:var(--lilac);margin-right:2px;animation:blink 1s steps(2) infinite}
-  @keyframes blink{50%{opacity:0}}
-  .spark{position:fixed;width:8px;height:8px;border-radius:50%;background:var(--lilac);pointer-events:none;z-index:9;animation:spark .8s ease-out forwards}
-  @keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+  .panel{background:var(--card);border-radius:var(--radius);padding:26px;box-shadow:0 14px 28px -14px rgba(0,0,0,.4)}
+  .panel h3{font-size:22px;font-weight:800;margin-bottom:18px;color:var(--lilac)}
+  .vlist{display:grid;gap:14px}
+  .vitem{display:flex;gap:16px;align-items:center;background:rgba(0,0,0,.12);border-radius:16px;padding:12px;color:var(--text);text-decoration:none;transition:background .25s}
+  .vitem:hover{background:rgba(0,0,0,.25)}
+  .vitem img{width:136px;height:76px;object-fit:cover;border-radius:12px;flex-shrink:0}
+  .vitem b{display:block;font-size:17px;font-weight:700;line-height:1.5}
+  .vitem span{display:block;font-size:14px;color:var(--muted);margin-top:4px}
 
   .gb-grid,.sg-grid{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:30px;align-items:start}
-  form.box{background:var(--glass);border-radius:var(--radius);padding:24px;display:grid;gap:12px;position:sticky;top:20px;box-shadow:0 20px 40px -18px rgba(0,0,0,.4)}
+  form.box{background:var(--card);border-radius:var(--radius);padding:24px;display:grid;gap:12px;position:sticky;top:20px;box-shadow:0 14px 28px -14px rgba(0,0,0,.4)}
   form.box h3{font-size:19px;font-weight:700}
-  form.box input,form.box textarea{font-family:var(--ar);font-size:16px;color:var(--ink);padding:12px 16px;border:0;border-radius:14px;background:var(--lilac-soft);width:100%;outline:none;transition:box-shadow .2s}
-  form.box input:focus,form.box textarea:focus{box-shadow:0 0 0 3px rgba(223,191,230,.6)}
+  form.box input,form.box textarea{font-family:var(--ar);font-size:16px;color:var(--ink);padding:12px 16px;border:0;border-radius:14px;background:var(--lilac);width:100%;outline:none}
   form.box textarea{min-height:110px;resize:vertical}
 
   .toolbar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-  .entries{display:grid;gap:12px}
-  .entry{background:var(--glass);border-radius:18px;padding:18px 20px;animation:fadeUp .5s ease both;box-shadow:0 14px 28px -16px rgba(0,0,0,.4)}
+  .entries{display:grid;gap:14px}
+  .entry{background:var(--card);border-radius:18px;padding:18px 20px;box-shadow:0 14px 28px -14px rgba(0,0,0,.4)}
   .entry b{display:block;font-size:17px;color:var(--lilac);font-weight:700}
   .entry span{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
   .entry p{font-size:16px;white-space:pre-wrap;word-break:break-word}
   .sg-row{display:flex;gap:16px;align-items:flex-start}
-  .votes{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:56px}
-  .votes button{background:var(--glass);border:0;color:var(--text);width:44px;height:36px;border-radius:12px;cursor:pointer;font-size:18px;transition:background .2s,transform .2s}
-  .votes button:hover{background:var(--glass-hover);transform:scale(1.06)}
-  .votes button:disabled{opacity:.5;cursor:default;transform:none}
+  .votes{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:56px}
+  .votes button{background:var(--blue-dark);border:0;color:var(--text);width:44px;height:36px;border-radius:12px;cursor:pointer;font-size:18px}
+  .votes button:hover{background:var(--blue)}
+  .votes button:disabled{opacity:.5;cursor:default}
   .votes .score{font-weight:800;font-size:18px;color:var(--lilac)}
   .status{font-size:15px;color:var(--muted);min-height:24px}
-  .empty{font-size:16px;color:var(--muted);padding:26px;border-radius:var(--radius);background:var(--glass);text-align:center}
+  .empty{font-size:16px;color:var(--muted);padding:26px;border-radius:var(--radius);background:var(--card);text-align:center}
 
-  .goal{display:flex;gap:14px;align-items:center;background:var(--glass);border-radius:18px;padding:18px 20px;margin-bottom:12px;box-shadow:0 14px 28px -16px rgba(0,0,0,.4)}
-  .goal .mark{width:30px;height:30px;border-radius:10px;background:var(--glass-hover);display:grid;place-items:center;font-weight:800;flex-shrink:0}
+  .goal{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:18px;padding:18px 20px;margin-bottom:14px;box-shadow:0 14px 28px -14px rgba(0,0,0,.4)}
+  .goal .mark{width:30px;height:30px;border-radius:10px;background:var(--blue-dark);display:grid;place-items:center;font-weight:800;flex-shrink:0}
   .goal.done .mark{background:var(--lilac);color:var(--ink)}
   .goal.done .gt{text-decoration:line-through;color:var(--muted)}
   .gt{font-size:18px;font-weight:600}
 
-  .soon{text-align:center;padding:70px 20px;background:var(--glass);border-radius:var(--radius)}
+  .soon{text-align:center;padding:70px 20px;background:var(--card);border-radius:var(--radius)}
   .soon .big{font-size:22px;font-weight:700;margin-bottom:8px}
   .soon p{color:var(--muted)}
 
@@ -136,17 +125,16 @@
     .wrap{padding:20px 16px 56px}
     .hero h1{font-size:32px}
     .card{padding:22px}
+    .vitem img{width:110px;height:62px}
   }
 </style>
 </head>
 <body>
-<div class="stars" id="stars"></div>
 
 <div class="wrap">
   <header>
     <nav id="nav">
       <a href="#home" data-tab="home">الرئيسية</a>
-      <a href="#about" data-tab="about">عني</a>
       <a href="#content" data-tab="content">المحتوى</a>
       <a href="#guestbook" data-tab="guestbook">رسائلكم</a>
       <a href="#suggestions" data-tab="suggestions">اقتراحاتكم</a>
@@ -161,30 +149,20 @@
     <div class="hero">
       <div>
         <h1>أهلاً، أنا <span>أشوى</span></h1>
-        <p>أنا صانع محتوى على اليوتيوب، أحب أضحككم وأشارككم أحلى المواقف.</p>
+        <p>أنا صانع محتوى على اليوتيوب وستريمر</p>
         <div class="hero-actions">
           <a class="btn" href="https://www.youtube.com/@Ashwwa" target="_blank" rel="noopener">تابعوني على اليوتيوب</a>
-          <a class="btn ghost" href="#about">اقرأ عني</a>
+          <a class="btn ghost" href="#accounts">حساباتي</a>
         </div>
       </div>
       <div class="hero-art"><img src="avatar.png" alt="أشوى"></div>
     </div>
     <div class="cards">
-      <a class="card" href="#about"><b>عني</b><small>من أنا، وش أسوي في القناة</small></a>
       <a class="card" href="#content"><b>المحتوى</b><small>بث تقريباً كل يوم، ومقطع جديد كل أسبوع</small></a>
       <a class="card" href="#guestbook"><b>رسائلكم</b><small>اكتب رسالة وتبقى هنا للكل</small></a>
       <a class="card" href="#suggestions"><b>اقتراحاتكم</b><small>اقترح فكرة أو مقطع، وصوّت على أحسن الأفكار</small></a>
       <a class="card" href="#goals"><b>أهدافنا</b><small>أهداف القناة لكل سنة</small></a>
       <a class="card" href="#accounts"><b>حساباتي</b><small>كل حساباتي في التواصل الاجتماعي</small></a>
-    </div>
-  </section>
-
-  <!-- عني -->
-  <section class="page" id="about">
-    <div class="page-head"><h2>عني</h2><p>اضغط الزر وتعرّف عليّ.</p></div>
-    <div class="about-wrap">
-      <button class="btn" id="aboutBtn">اضغط هنا</button>
-      <div class="about-text" id="aboutText"></div>
     </div>
   </section>
 
@@ -297,25 +275,24 @@ const GOALS = [
   { year: 2027, title: "إطلاق المتجر وأول منتج ميرش", done: false }
 ];
 
-/* ===== المحتوى: أضف مقطع = سطر جديد =====
-   { title: "...", url: "https://...", views: "1.2M", subs: "+3,400" }
-*/
-const LATEST = [];
-const TOP = [];
-
-const ABOUT = "أنا أشوى، صانع محتوى على يوتيوب باسم Ashwwa.\nأحب أضحككم وأشارككم أحلى المواقف.\nهذا الموقع مكاني، وكل فترة أضيف فيه أشياء جديدة.";
+/* ===== المحتوى: أضف مقطع = سطر جديد. id = الجزء بعد v= في رابط اليوتيوب ===== */
+const LATEST = [
+  { id: "KvmTO6G4otw", title: "فلوق مجنون الحارة", views: "405", when: "قبل 9 ساعات" },
+  { id: "FtrOWT8s65Y", title: "يوم في سوق البطحاء", views: "2.6K", when: "قبل 11 يوم" },
+  { id: "cNX40If60Ps", title: "جربت مكسات المتابعين", views: "5.3K", when: "قبل 3 أسابيع" },
+  { id: "dTDkwdj0uV0", title: "فاشل بالرسم يحاول يرسم لوحة ماين كرافت", views: "4.6K", when: "قبل 4 أسابيع" },
+  { id: "V7gaiWtNxxI", title: "خنسولف ٨", views: "1K", when: "قبل شهر" },
+  { id: "Nw4BpWwcpqs", title: "فلوق مافيه محتوى", views: "3.8K", when: "قبل شهر" }
+];
+const TOP = [
+  { id: "qz-3oJ0AHBQ", title: "وين افضل شاورما؟", views: "11K", when: "قبل شهر" },
+  { id: "kuugIGA64-I", title: "مسكت خط لحالي", views: "9.5K", when: "قبل 3 شهور" },
+  { id: "LMyFXamCTto", title: "يوم بحياة واحد مايدري وش يسوي", views: "9.1K", when: "قبل 3 شهور" },
+  { id: "BmJzmusUclM", title: "ركبت دولاب بنفسي", views: "8.1K", when: "قبل 3 شهور" },
+  { id: "MNim6rpYlT8", title: "خنلعب | ماين كرافت اخيييرا", views: "5.6K", when: "قبل 3 شهور" },
+  { id: "dZDEYKH6Yy0", title: "غسلت سيارتي بنفسي", views: "4.9K", when: "قبل 4 شهور" }
+];
 /* ============================ */
-
-// نجوم
-const starsEl = document.getElementById('stars');
-for (let i = 0; i < 50; i++) {
-  const s = document.createElement('div');
-  s.className = 'star';
-  s.style.left = Math.random() * 100 + '%';
-  s.style.top = Math.random() * 100 + '%';
-  s.style.animationDelay = (Math.random() * 4) + 's';
-  starsEl.appendChild(s);
-}
 
 // التنقل
 const tabs = [...document.querySelectorAll('section.page')];
@@ -329,32 +306,6 @@ function showTab(name) {
 window.addEventListener('hashchange', () => showTab(location.hash.slice(1) || 'home'));
 showTab(location.hash.slice(1) || 'home');
 
-// عني
-const aboutBtn = document.getElementById('aboutBtn');
-const aboutText = document.getElementById('aboutText');
-let typing = false;
-aboutBtn.addEventListener('click', (e) => {
-  for (let i = 0; i < 12; i++) {
-    const s = document.createElement('div');
-    s.className = 'spark';
-    s.style.left = e.clientX + 'px';
-    s.style.top = e.clientY + 'px';
-    s.style.setProperty('--dx', (Math.random() * 140 - 70) + 'px');
-    s.style.setProperty('--dy', (Math.random() * 140 - 70) + 'px');
-    document.body.appendChild(s);
-    setTimeout(() => s.remove(), 800);
-  }
-  if (typing) return;
-  typing = true;
-  aboutText.textContent = '';
-  aboutText.classList.add('caret');
-  let i = 0;
-  const timer = setInterval(() => {
-    aboutText.textContent = ABOUT.slice(0, ++i);
-    if (i >= ABOUT.length) { clearInterval(timer); aboutText.classList.remove('caret'); typing = false; }
-  }, 35);
-});
-
 // المحتوى
 function renderVideos(list, el) {
   el.textContent = '';
@@ -362,13 +313,18 @@ function renderVideos(list, el) {
   list.forEach(v => {
     const a = document.createElement('a');
     a.className = 'vitem';
-    a.href = v.url;
+    a.href = 'https://www.youtube.com/watch?v=' + v.id;
     a.target = '_blank';
     a.rel = 'noopener';
+    const img = document.createElement('img');
+    img.src = 'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg';
+    img.alt = v.title;
+    const body = document.createElement('div');
     const t = document.createElement('b'); t.textContent = v.title;
     const s = document.createElement('span');
-    s.textContent = [v.views && (v.views + ' مشاهدة'), v.subs && ('+' + v.subs + ' مشترك')].filter(Boolean).join(' · ');
-    a.append(t, s);
+    s.textContent = v.views + ' مشاهدة · ' + v.when;
+    body.append(t, s);
+    a.append(img, body);
     el.appendChild(a);
   });
 }
