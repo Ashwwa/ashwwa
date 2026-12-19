@@ -5,16 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ashwwa | أشوى</title>
 <meta name="description" content="الموقع الشخصي لأشوى (Ashwwa) صانع المحتوى على يوتيوب. فيه عني ورسائلكم واقتراحاتكم وأهدافنا.">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg-1:#0071BD; --bg-2:#005a96;
-    --lilac:#DFBFE6; --lilac-soft:#ead6f0;
+    --lilac:#DFBFE6; --lilac-soft:#ead6f0; --lilac-deep:#b98fc9;
     --ink:#191B1A; --text:#f3f8fc; --muted:rgba(243,248,252,.72);
     --glass:rgba(255,255,255,.08); --glass-hover:rgba(255,255,255,.14);
-    --radius:20px;
+    --radius:22px;
     --ar:"Tajawal", system-ui, sans-serif;
-    --px:"Press Start 2P", monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -24,18 +23,12 @@
   @keyframes twinkle{50%{opacity:.1}}
   .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:28px 24px 72px}
 
-  header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:22px;margin-bottom:34px}
-  .brand{display:flex;align-items:center;gap:14px;flex-shrink:0}
-  .avatar{width:auto;height:56px;border-radius:16px;display:block;animation:float 5s ease-in-out infinite}
-  @keyframes float{50%{transform:translateY(-3px)}}
-  .brand .name{font-family:var(--px);font-size:14px;color:var(--lilac);letter-spacing:1px;line-height:1.4}
-  .brand .tag{font-size:14px;color:var(--muted);margin-top:4px}
-
-  nav{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:8px;border-radius:999px;background:rgba(223,191,230,.12);scrollbar-width:none}
+  header{display:flex;justify-content:center;padding-bottom:22px;margin-bottom:34px}
+  nav{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:8px;border-radius:999px;background:rgba(223,191,230,.12);box-shadow:0 10px 30px -10px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);scrollbar-width:none;max-width:100%}
   nav::-webkit-scrollbar{display:none}
-  nav a{font-size:17px;font-weight:600;color:var(--text);text-decoration:none;white-space:nowrap;padding:12px 24px;border-radius:999px;transition:background .25s,color .25s}
+  nav a{font-size:16px;font-weight:600;color:var(--text);text-decoration:none;white-space:nowrap;padding:11px 20px;border-radius:999px;transition:background .25s,color .25s}
   nav a:hover{background:var(--glass-hover)}
-  nav a.active{background:var(--lilac);color:var(--ink);font-weight:700}
+  nav a.active{background:var(--lilac);color:var(--ink);font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.2)}
 
   .btn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-family:var(--ar);font-size:16px;font-weight:700;color:var(--ink);background:var(--lilac);border:0;border-radius:999px;padding:12px 24px;cursor:pointer;text-decoration:none;transition:transform .2s ease,background .2s ease,box-shadow .2s ease;box-shadow:0 8px 24px rgba(0,0,0,.18)}
   .btn:hover{transform:translateY(-2px);background:var(--lilac-soft);box-shadow:0 12px 28px rgba(0,0,0,.22)}
@@ -54,17 +47,38 @@
 
   .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;padding:24px 0 56px}
   .hero h1{font-size:54px;font-weight:800;line-height:1.2;letter-spacing:-.5px;margin-bottom:18px}
-  .hero h1 span{color:var(--lilac)}
+  .hero h1 span{color:var(--lilac);text-shadow:0 4px 18px rgba(223,191,230,.35)}
   .hero p{font-size:19px;color:var(--muted);max-width:520px;margin-bottom:30px}
   .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
   .hero-art{display:flex;justify-content:center}
-  .hero-art img{width:min(340px,80%);height:auto;border-radius:44px;box-shadow:0 30px 60px rgba(0,0,0,.25);animation:float 6s ease-in-out infinite}
+  .hero-art img{width:min(340px,80%);height:auto;border-radius:44px;box-shadow:0 30px 60px rgba(0,0,0,.25),0 0 0 10px rgba(223,191,230,.08);animation:float 6s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-6px)}}
 
-  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
-  .card{display:flex;flex-direction:column;justify-content:flex-start;aspect-ratio:1/1;background:var(--glass);border-radius:var(--radius);padding:28px;cursor:pointer;color:inherit;text-decoration:none;transition:transform .3s ease,background .3s ease}
-  .card:hover{transform:translateY(-4px);background:var(--glass-hover)}
-  .card b{display:block;font-size:26px;font-weight:800;margin-bottom:10px}
-  .card small{font-size:17px;line-height:1.6;color:var(--muted)}
+  /* المربعات: ستة، بتدرج أزرق وليلكي بالتناوب وظل واضح */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+  .card{position:relative;display:flex;flex-direction:column;justify-content:flex-start;aspect-ratio:1/1;border-radius:var(--radius);padding:28px;cursor:pointer;color:inherit;text-decoration:none;overflow:hidden;background:linear-gradient(150deg,#2b93d9 0%,#0071BD 48%,#00497d 100%);box-shadow:0 22px 44px -14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -14px 30px rgba(0,0,0,.14);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}
+  .card::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%);top:-50px;left:-40px;pointer-events:none}
+  .card:nth-child(even){background:linear-gradient(150deg,#f4e8f7 0%,var(--lilac) 52%,var(--lilac-deep) 100%);color:var(--ink);box-shadow:0 22px 44px -14px rgba(60,20,80,.45),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -14px 30px rgba(120,60,140,.18)}
+  .card:nth-child(even) small{color:rgba(25,27,26,.72)}
+  .card:hover{transform:translateY(-8px);box-shadow:0 34px 54px -16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.28)}
+  .card b{display:block;font-size:26px;font-weight:800;margin-bottom:10px;position:relative;z-index:1}
+  .card small{font-size:17px;line-height:1.6;color:var(--muted);position:relative;z-index:1}
+
+  /* حساباتي: أيقونات بدون أسماء */
+  .card.acct{align-items:center;justify-content:center;padding:24px}
+  .card.acct img{width:96px;height:96px;object-fit:contain;filter:brightness(0) invert(1);transition:transform .3s ease}
+  .card.acct:nth-child(even) img{filter:none}
+  .card.acct:hover img{transform:scale(1.1)}
+
+  /* المحتوى */
+  .content-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+  .panel{background:var(--glass);border-radius:var(--radius);padding:26px;box-shadow:0 20px 40px -18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.1)}
+  .panel h3{font-size:22px;font-weight:800;margin-bottom:16px;color:var(--lilac)}
+  .vlist{display:grid;gap:12px}
+  .vitem{display:block;background:rgba(255,255,255,.07);border-radius:16px;padding:16px 18px;color:var(--text);text-decoration:none;transition:background .25s,transform .25s}
+  .vitem:hover{background:var(--glass-hover);transform:translateX(-4px)}
+  .vitem b{display:block;font-size:17px;font-weight:700}
+  .vitem span{font-size:14px;color:var(--muted)}
 
   .about-wrap{max-width:720px}
   .about-text{font-size:20px;line-height:2;min-height:140px;margin:26px 0;white-space:pre-line}
@@ -74,7 +88,7 @@
   @keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 
   .gb-grid,.sg-grid{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:30px;align-items:start}
-  form.box{background:var(--glass);border-radius:var(--radius);padding:24px;display:grid;gap:12px;position:sticky;top:20px}
+  form.box{background:var(--glass);border-radius:var(--radius);padding:24px;display:grid;gap:12px;position:sticky;top:20px;box-shadow:0 20px 40px -18px rgba(0,0,0,.4)}
   form.box h3{font-size:19px;font-weight:700}
   form.box input,form.box textarea{font-family:var(--ar);font-size:16px;color:var(--ink);padding:12px 16px;border:0;border-radius:14px;background:var(--lilac-soft);width:100%;outline:none;transition:box-shadow .2s}
   form.box input:focus,form.box textarea:focus{box-shadow:0 0 0 3px rgba(223,191,230,.6)}
@@ -82,20 +96,20 @@
 
   .toolbar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
   .entries{display:grid;gap:12px}
-  .entry{background:var(--glass);border-radius:18px;padding:18px 20px;animation:fadeUp .5s ease both}
+  .entry{background:var(--glass);border-radius:18px;padding:18px 20px;animation:fadeUp .5s ease both;box-shadow:0 14px 28px -16px rgba(0,0,0,.4)}
   .entry b{display:block;font-size:17px;color:var(--lilac);font-weight:700}
   .entry span{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
   .entry p{font-size:16px;white-space:pre-wrap;word-break:break-word}
   .sg-row{display:flex;gap:16px;align-items:flex-start}
   .votes{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:56px}
-  .votes button{background:var(--glass);border:0;color:var(--text);width:40px;height:34px;border-radius:12px;cursor:pointer;font-size:16px;transition:background .2s}
-  .votes button:hover{background:var(--glass-hover)}
-  .votes button:disabled{opacity:.5;cursor:default}
+  .votes button{background:var(--glass);border:0;color:var(--text);width:44px;height:36px;border-radius:12px;cursor:pointer;font-size:18px;transition:background .2s,transform .2s}
+  .votes button:hover{background:var(--glass-hover);transform:scale(1.06)}
+  .votes button:disabled{opacity:.5;cursor:default;transform:none}
   .votes .score{font-weight:800;font-size:18px;color:var(--lilac)}
   .status{font-size:15px;color:var(--muted);min-height:24px}
   .empty{font-size:16px;color:var(--muted);padding:26px;border-radius:var(--radius);background:var(--glass);text-align:center}
 
-  .goal{display:flex;gap:14px;align-items:center;background:var(--glass);border-radius:18px;padding:18px 20px;margin-bottom:12px}
+  .goal{display:flex;gap:14px;align-items:center;background:var(--glass);border-radius:18px;padding:18px 20px;margin-bottom:12px;box-shadow:0 14px 28px -16px rgba(0,0,0,.4)}
   .goal .mark{width:30px;height:30px;border-radius:10px;background:var(--glass-hover);display:grid;place-items:center;font-weight:800;flex-shrink:0}
   .goal.done .mark{background:var(--lilac);color:var(--ink)}
   .goal.done .gt{text-decoration:line-through;color:var(--muted)}
@@ -114,14 +128,14 @@
     .hero-actions{justify-content:center}
     .hero h1{font-size:40px}
     .hero-art{order:-1}
-    .gb-grid,.sg-grid{grid-template-columns:1fr}
+    .gb-grid,.sg-grid,.content-grid{grid-template-columns:1fr}
     form.box{position:static}
     .page-head h2{font-size:28px}
   }
   @media (max-width:560px){
     .wrap{padding:20px 16px 56px}
-    header{justify-content:center}
     .hero h1{font-size:32px}
+    .card{padding:22px}
   }
 </style>
 </head>
@@ -130,40 +144,34 @@
 
 <div class="wrap">
   <header>
-    <div class="brand">
-      <img class="avatar" src="avatar.png" alt="أفاتار أشوى">
-      <div>
-        <div class="name">Ashwwa</div>
-        <div class="tag">أهلاً بك في عالمي</div>
-      </div>
-    </div>
     <nav id="nav">
       <a href="#home" data-tab="home">الرئيسية</a>
       <a href="#about" data-tab="about">عني</a>
+      <a href="#content" data-tab="content">المحتوى</a>
       <a href="#guestbook" data-tab="guestbook">رسائلكم</a>
       <a href="#suggestions" data-tab="suggestions">اقتراحاتكم</a>
       <a href="#goals" data-tab="goals">أهدافنا</a>
       <a href="#accounts" data-tab="accounts">حساباتي</a>
       <a href="#shop" data-tab="shop">المتجر</a>
     </nav>
-    <a class="btn" href="https://www.youtube.com/@Ashwwa" target="_blank" rel="noopener">اشترك في القناة</a>
   </header>
 
   <!-- الرئيسية -->
   <section class="page" id="home">
     <div class="hero">
       <div>
-        <h1>أهلاً، أنا <span>أشوى</span><br>صانع محتوى وستريمر</h1>
-        <p>أصنع محتوى ترفيهي وأشارككم فيه لحظاتي وتجاربي. كل شيء عني في مكان واحد.</p>
+        <h1>أهلاً، أنا <span>أشوى</span></h1>
+        <p>أنا صانع محتوى على اليوتيوب، أحب أضحككم وأشارككم أحلى المواقف.</p>
         <div class="hero-actions">
           <a class="btn" href="https://www.youtube.com/@Ashwwa" target="_blank" rel="noopener">تابعوني على اليوتيوب</a>
-          <a class="btn ghost" href="#about">تعرّف عليّ</a>
+          <a class="btn ghost" href="#about">اقرأ عني</a>
         </div>
       </div>
       <div class="hero-art"><img src="avatar.png" alt="أشوى"></div>
     </div>
     <div class="cards">
       <a class="card" href="#about"><b>عني</b><small>من أنا، وش أسوي في القناة</small></a>
+      <a class="card" href="#content"><b>المحتوى</b><small>بث تقريباً كل يوم، ومقطع جديد كل أسبوع</small></a>
       <a class="card" href="#guestbook"><b>رسائلكم</b><small>اكتب رسالة وتبقى هنا للكل</small></a>
       <a class="card" href="#suggestions"><b>اقتراحاتكم</b><small>اقترح فكرة أو مقطع، وصوّت على أحسن الأفكار</small></a>
       <a class="card" href="#goals"><b>أهدافنا</b><small>أهداف القناة لكل سنة</small></a>
@@ -177,6 +185,21 @@
     <div class="about-wrap">
       <button class="btn" id="aboutBtn">اضغط هنا</button>
       <div class="about-text" id="aboutText"></div>
+    </div>
+  </section>
+
+  <!-- المحتوى -->
+  <section class="page" id="content">
+    <div class="page-head"><h2>المحتوى</h2><p>بث تقريباً كل يوم، ومقطع جديد كل أسبوع.</p></div>
+    <div class="content-grid">
+      <div class="panel">
+        <h3>آخر ما نزلته</h3>
+        <div class="vlist" id="latestList"></div>
+      </div>
+      <div class="panel">
+        <h3>أفضل المقاطع عندي</h3>
+        <div class="vlist" id="topList"></div>
+      </div>
     </div>
   </section>
 
@@ -208,7 +231,7 @@
       </form>
       <div>
         <div class="toolbar">
-          <button class="btn small" data-sort="top" id="sortTop">الأعلى تصويت</button>
+          <button class="btn small" data-sort="top" id="sortTop">الأعلى تقييماً</button>
           <button class="btn small off" data-sort="new" id="sortNew">الأحدث</button>
         </div>
         <div class="entries" id="sgList"></div>
@@ -227,12 +250,12 @@
   <section class="page" id="accounts">
     <div class="page-head"><h2>حساباتي</h2><p>تابعوني على كل المنصات.</p></div>
     <div class="cards">
-      <a class="card" href="https://www.youtube.com/@Ashwwa" target="_blank" rel="noopener"><b>يوتيوب</b><small>@Ashwwa</small></a>
-      <a class="card" href="https://www.instagram.com/4shwwa/" target="_blank" rel="noopener"><b>انستغرام</b><small>@4SHWWA</small></a>
-      <a class="card" href="https://x.com/XASHWWA" target="_blank" rel="noopener"><b>تويتر (X)</b><small>@XASHWWA</small></a>
-      <a class="card" href="https://www.snapchat.com/add/ashwwa" target="_blank" rel="noopener"><b>سناب شات</b><small>@ASHWWA</small></a>
-      <a class="card" href="https://www.tiktok.com/@4shwwa" target="_blank" rel="noopener"><b>تيك توك</b><small>@4SHWWA</small></a>
-      <a class="card" href="https://kick.com/ashwwa" target="_blank" rel="noopener"><b>كيك</b><small>@ASHWWA</small></a>
+      <a class="card acct" href="https://www.youtube.com/@Ashwwa" target="_blank" rel="noopener" title="يوتيوب"><img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/youtube.svg" alt="يوتيوب"></a>
+      <a class="card acct" href="https://www.instagram.com/4shwwa/" target="_blank" rel="noopener" title="انستغرام"><img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/instagram.svg" alt="انستغرام"></a>
+      <a class="card acct" href="https://x.com/XASHWWA" target="_blank" rel="noopener" title="تويتر"><img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/x.svg" alt="تويتر"></a>
+      <a class="card acct" href="https://www.snapchat.com/add/ashwwa" target="_blank" rel="noopener" title="سناب شات"><img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/snapchat.svg" alt="سناب شات"></a>
+      <a class="card acct" href="https://www.tiktok.com/@4shwwa" target="_blank" rel="noopener" title="تيك توك"><img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/tiktok.svg" alt="تيك توك"></a>
+      <a class="card acct" href="https://kick.com/ashwwa" target="_blank" rel="noopener" title="كيك"><img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/kick.svg" alt="كيك"></a>
     </div>
   </section>
 
@@ -262,25 +285,25 @@ const FIREBASE_CONFIG = {
 };
 
 /* ===== الأهداف: أضف هدف = سطر جديد =====
-   { year: 2025, title: "...", done: true }   تم
-   { year: 2026, title: "...", done: false }  لم يتم
+   { year: 2027, title: "...", done: true }   تم
+   { year: 2027, title: "...", done: false }  لم يتم
 */
 const GOALS = [
   { year: 2027, title: "الوصول إلى 50,000 مشترك في يوتيوب", done: false },
-  { year: 2027, title: "نشر فيديو جديد على يوتيوب كل أسبوع", done: false },
-  { year: 2027, title: "الوصول إلى 100,000 متابع في تيك توك", done: false },
-  { year: 2027, title: "الوصول إلى 50,000 متابع في انستغرام", done: false },
-  { year: 2027, title: "الوصول إلى 20,000 متابع في سناب شات", done: false },
-  { year: 2027, title: "الوصول إلى 10,000 متابع في تويتر (X)", done: false },
+  { year: 2027, title: "الوصول إلى 10,000 متابع في تيك توك", done: false },
+  { year: 2027, title: "الوصول إلى 5,000 متابع في انستغرام", done: false },
   { year: 2027, title: "الوصول إلى 5,000 متابع في كيك", done: false },
   { year: 2027, title: "بث مباشر منتظم مرة أو مرتين في الأسبوع", done: false },
-  { year: 2027, title: "إطلاق المتجر وأول منتج ميرش", done: false },
-  { year: 2027, title: "أول تعاون مع صانع محتوى آخر", done: false },
-  { year: 2027, title: "أول رعاية لمنتج أو شركة", done: false },
-  { year: 2027, title: "تنظيم لقاء أو فعالية مع المتابعين", done: false }
+  { year: 2027, title: "إطلاق المتجر وأول منتج ميرش", done: false }
 ];
 
-const ABOUT = "أنا أشوى، صانع محتوى على يوتيوب باسم Ashwwa.\nأحب الضحك والمواقف الحلوة.\nهذا الموقع مكاني، وكل فترة أضيف فيه أشياء جديدة.";
+/* ===== المحتوى: أضف مقطع = سطر جديد =====
+   { title: "...", url: "https://...", views: "1.2M", subs: "+3,400" }
+*/
+const LATEST = [];
+const TOP = [];
+
+const ABOUT = "أنا أشوى، صانع محتوى على يوتيوب باسم Ashwwa.\nأحب أضحككم وأشارككم أحلى المواقف.\nهذا الموقع مكاني، وكل فترة أضيف فيه أشياء جديدة.";
 /* ============================ */
 
 // نجوم
@@ -331,6 +354,26 @@ aboutBtn.addEventListener('click', (e) => {
     if (i >= ABOUT.length) { clearInterval(timer); aboutText.classList.remove('caret'); typing = false; }
   }, 35);
 });
+
+// المحتوى
+function renderVideos(list, el) {
+  el.textContent = '';
+  if (!list.length) { el.innerHTML = '<div class="empty">قريباً</div>'; return; }
+  list.forEach(v => {
+    const a = document.createElement('a');
+    a.className = 'vitem';
+    a.href = v.url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    const t = document.createElement('b'); t.textContent = v.title;
+    const s = document.createElement('span');
+    s.textContent = [v.views && (v.views + ' مشاهدة'), v.subs && ('+' + v.subs + ' مشترك')].filter(Boolean).join(' · ');
+    a.append(t, s);
+    el.appendChild(a);
+  });
+}
+renderVideos(LATEST, document.getElementById('latestList'));
+renderVideos(TOP, document.getElementById('topList'));
 
 // أهدافنا
 const yearBar = document.getElementById('yearBar');
@@ -403,11 +446,11 @@ function renderSuggestions() {
   list.forEach(s => {
     const box = document.createElement('div'); box.className = 'entry sg-row';
     const v = document.createElement('div'); v.className = 'votes';
-    const up = document.createElement('button'); up.textContent = '▲';
+    const up = document.createElement('button'); up.textContent = '👍';
     const sc = document.createElement('div'); sc.className = 'score'; sc.textContent = s.score;
-    const down = document.createElement('button'); down.textContent = '▼';
+    const down = document.createElement('button'); down.textContent = '👎';
     const my = voted(s.id);
-    if (my) { up.disabled = true; down.disabled = true; if (my === 'up') up.textContent = '✔▲'; else down.textContent = '✔▼'; }
+    if (my) { up.disabled = true; down.disabled = true; if (my === 'up') up.textContent = '✔👍'; else down.textContent = '✔👎'; }
     up.addEventListener('click', () => castVote(s.id, 'up'));
     down.addEventListener('click', () => castVote(s.id, 'down'));
     v.append(up, sc, down);
